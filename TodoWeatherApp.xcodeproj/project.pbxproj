@@ -1,0 +1,667 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8F4651B82E060E80000D4F88 /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B02E05F767000D4F88 /* TaskListView.swift */; };
+		8F4651B92E060EF1000D4F88 /* AddTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B12E05F8F2000D4F88 /* AddTaskView.swift */; };
+		8F4651BA2E060EF9000D4F88 /* TaskRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B22E0601BB000D4F88 /* TaskRow.swift */; };
+		8F4651BB2E060F05000D4F88 /* WeatherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B52E06056D000D4F88 /* WeatherView.swift */; };
+		8F4651BC2E060F10000D4F88 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B32E060261000D4F88 /* WeatherService.swift */; };
+		8F4651BD2E060F17000D4F88 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B42E0604D2000D4F88 /* LocationManager.swift */; };
+		8F4651C02E061954000D4F88 /* TaskModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651BF2E0610A6000D4F88 /* TaskModel.swift */; };
+		8F4651C22E0628D8000D4F88 /* WeatherModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651C12E0628C5000D4F88 /* WeatherModel.swift */; };
+		8F4652472E0A8EEC000D4F88 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4652462E0A8EE2000D4F88 /* Config.swift */; };
+		8F81EC032E4B278500C8C3A5 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F81EC022E4B277B00C8C3A5 /* ProfileView.swift */; };
+		8FC7EE402E4F4BE30035FBFB /* MyDayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC7EE3F2E4F4BCC0035FBFB /* MyDayView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8F4651902E05F3AF000D4F88 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8F4651792E05F3A9000D4F88 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8F4651802E05F3A9000D4F88;
+			remoteInfo = TodoWeatherApp;
+		};
+		8F46519A2E05F3AF000D4F88 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8F4651792E05F3A9000D4F88 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8F4651802E05F3A9000D4F88;
+			remoteInfo = TodoWeatherApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		8F4651812E05F3A9000D4F88 /* TodoWeatherApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TodoWeatherApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F46518F2E05F3AF000D4F88 /* TodoWeatherAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TodoWeatherAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F4651992E05F3AF000D4F88 /* TodoWeatherAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TodoWeatherAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F4651B02E05F767000D4F88 /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
+		8F4651B12E05F8F2000D4F88 /* AddTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTaskView.swift; sourceTree = "<group>"; };
+		8F4651B22E0601BB000D4F88 /* TaskRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRow.swift; sourceTree = "<group>"; };
+		8F4651B32E060261000D4F88 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		8F4651B42E0604D2000D4F88 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		8F4651B52E06056D000D4F88 /* WeatherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherView.swift; sourceTree = "<group>"; };
+		8F4651BF2E0610A6000D4F88 /* TaskModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskModel.swift; sourceTree = "<group>"; };
+		8F4651C12E0628C5000D4F88 /* WeatherModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherModel.swift; sourceTree = "<group>"; };
+		8F4652462E0A8EE2000D4F88 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		8F81EC022E4B277B00C8C3A5 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		8FC7EE3F2E4F4BCC0035FBFB /* MyDayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		8F4651832E05F3A9000D4F88 /* TodoWeatherApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TodoWeatherApp;
+			sourceTree = "<group>";
+		};
+		8F4651922E05F3AF000D4F88 /* TodoWeatherAppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TodoWeatherAppTests;
+			sourceTree = "<group>";
+		};
+		8F46519C2E05F3AF000D4F88 /* TodoWeatherAppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TodoWeatherAppUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8F46517E2E05F3A9000D4F88 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F46518C2E05F3AF000D4F88 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F4651962E05F3AF000D4F88 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8F4651782E05F3A9000D4F88 = {
+			isa = PBXGroup;
+			children = (
+				8F4652462E0A8EE2000D4F88 /* Config.swift */,
+				8F4651B62E0607D8000D4F88 /* Tests */,
+				8F4651AE2E05F6C4000D4F88 /* Services */,
+				8F4651AD2E05F6B5000D4F88 /* Views */,
+				8F4651AC2E05F69F000D4F88 /* Models */,
+				8F4651832E05F3A9000D4F88 /* TodoWeatherApp */,
+				8F4651922E05F3AF000D4F88 /* TodoWeatherAppTests */,
+				8F46519C2E05F3AF000D4F88 /* TodoWeatherAppUITests */,
+				8F4651822E05F3A9000D4F88 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8F4651822E05F3A9000D4F88 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8F4651812E05F3A9000D4F88 /* TodoWeatherApp.app */,
+				8F46518F2E05F3AF000D4F88 /* TodoWeatherAppTests.xctest */,
+				8F4651992E05F3AF000D4F88 /* TodoWeatherAppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8F4651AC2E05F69F000D4F88 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8F4651C12E0628C5000D4F88 /* WeatherModel.swift */,
+				8F4651BF2E0610A6000D4F88 /* TaskModel.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		8F4651AD2E05F6B5000D4F88 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				8FC7EE3F2E4F4BCC0035FBFB /* MyDayView.swift */,
+				8F81EC022E4B277B00C8C3A5 /* ProfileView.swift */,
+				8F4651B52E06056D000D4F88 /* WeatherView.swift */,
+				8F4651B22E0601BB000D4F88 /* TaskRow.swift */,
+				8F4651B12E05F8F2000D4F88 /* AddTaskView.swift */,
+				8F4651B02E05F767000D4F88 /* TaskListView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8F4651AE2E05F6C4000D4F88 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				8F4651B42E0604D2000D4F88 /* LocationManager.swift */,
+				8F4651B32E060261000D4F88 /* WeatherService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		8F4651B62E0607D8000D4F88 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8F4651802E05F3A9000D4F88 /* TodoWeatherApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F4651A32E05F3AF000D4F88 /* Build configuration list for PBXNativeTarget "TodoWeatherApp" */;
+			buildPhases = (
+				8F46517D2E05F3A9000D4F88 /* Sources */,
+				8F46517E2E05F3A9000D4F88 /* Frameworks */,
+				8F46517F2E05F3A9000D4F88 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8F4651832E05F3A9000D4F88 /* TodoWeatherApp */,
+			);
+			name = TodoWeatherApp;
+			packageProductDependencies = (
+			);
+			productName = TodoWeatherApp;
+			productReference = 8F4651812E05F3A9000D4F88 /* TodoWeatherApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8F46518E2E05F3AF000D4F88 /* TodoWeatherAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F4651A62E05F3AF000D4F88 /* Build configuration list for PBXNativeTarget "TodoWeatherAppTests" */;
+			buildPhases = (
+				8F46518B2E05F3AF000D4F88 /* Sources */,
+				8F46518C2E05F3AF000D4F88 /* Frameworks */,
+				8F46518D2E05F3AF000D4F88 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8F4651912E05F3AF000D4F88 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				8F4651922E05F3AF000D4F88 /* TodoWeatherAppTests */,
+			);
+			name = TodoWeatherAppTests;
+			packageProductDependencies = (
+			);
+			productName = TodoWeatherAppTests;
+			productReference = 8F46518F2E05F3AF000D4F88 /* TodoWeatherAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		8F4651982E05F3AF000D4F88 /* TodoWeatherAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F4651A92E05F3AF000D4F88 /* Build configuration list for PBXNativeTarget "TodoWeatherAppUITests" */;
+			buildPhases = (
+				8F4651952E05F3AF000D4F88 /* Sources */,
+				8F4651962E05F3AF000D4F88 /* Frameworks */,
+				8F4651972E05F3AF000D4F88 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8F46519B2E05F3AF000D4F88 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				8F46519C2E05F3AF000D4F88 /* TodoWeatherAppUITests */,
+			);
+			name = TodoWeatherAppUITests;
+			packageProductDependencies = (
+			);
+			productName = TodoWeatherAppUITests;
+			productReference = 8F4651992E05F3AF000D4F88 /* TodoWeatherAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8F4651792E05F3A9000D4F88 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 1640;
+				TargetAttributes = {
+					8F4651802E05F3A9000D4F88 = {
+						CreatedOnToolsVersion = 16.4;
+					};
+					8F46518E2E05F3AF000D4F88 = {
+						CreatedOnToolsVersion = 16.4;
+						TestTargetID = 8F4651802E05F3A9000D4F88;
+					};
+					8F4651982E05F3AF000D4F88 = {
+						CreatedOnToolsVersion = 16.4;
+						TestTargetID = 8F4651802E05F3A9000D4F88;
+					};
+				};
+			};
+			buildConfigurationList = 8F46517C2E05F3A9000D4F88 /* Build configuration list for PBXProject "TodoWeatherApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 8F4651782E05F3A9000D4F88;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8F4651822E05F3A9000D4F88 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8F4651802E05F3A9000D4F88 /* TodoWeatherApp */,
+				8F46518E2E05F3AF000D4F88 /* TodoWeatherAppTests */,
+				8F4651982E05F3AF000D4F88 /* TodoWeatherAppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8F46517F2E05F3A9000D4F88 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F46518D2E05F3AF000D4F88 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F4651972E05F3AF000D4F88 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8F46517D2E05F3A9000D4F88 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F4651BA2E060EF9000D4F88 /* TaskRow.swift in Sources */,
+				8F4651C02E061954000D4F88 /* TaskModel.swift in Sources */,
+				8F81EC032E4B278500C8C3A5 /* ProfileView.swift in Sources */,
+				8F4652472E0A8EEC000D4F88 /* Config.swift in Sources */,
+				8F4651C22E0628D8000D4F88 /* WeatherModel.swift in Sources */,
+				8F4651BB2E060F05000D4F88 /* WeatherView.swift in Sources */,
+				8F4651BD2E060F17000D4F88 /* LocationManager.swift in Sources */,
+				8F4651B82E060E80000D4F88 /* TaskListView.swift in Sources */,
+				8FC7EE402E4F4BE30035FBFB /* MyDayView.swift in Sources */,
+				8F4651B92E060EF1000D4F88 /* AddTaskView.swift in Sources */,
+				8F4651BC2E060F10000D4F88 /* WeatherService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F46518B2E05F3AF000D4F88 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F4651952E05F3AF000D4F88 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8F4651912E05F3AF000D4F88 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8F4651802E05F3A9000D4F88 /* TodoWeatherApp */;
+			targetProxy = 8F4651902E05F3AF000D4F88 /* PBXContainerItemProxy */;
+		};
+		8F46519B2E05F3AF000D4F88 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8F4651802E05F3A9000D4F88 /* TodoWeatherApp */;
+			targetProxy = 8F46519A2E05F3AF000D4F88 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		8F4651A12E05F3AF000D4F88 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		8F4651A22E05F3AF000D4F88 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		8F4651A42E05F3AF000D4F88 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TodoWeatherApp/TodoWeatherApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lihle.todo.TodoWeatherApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Debug;
+		};
+		8F4651A52E05F3AF000D4F88 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TodoWeatherApp/TodoWeatherApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lihle.todo.TodoWeatherApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Release;
+		};
+		8F4651A72E05F3AF000D4F88 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lihle.todo.TodoWeatherAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TodoWeatherApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TodoWeatherApp";
+				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Debug;
+		};
+		8F4651A82E05F3AF000D4F88 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lihle.todo.TodoWeatherAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TodoWeatherApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TodoWeatherApp";
+				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Release;
+		};
+		8F4651AA2E05F3AF000D4F88 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lihle.todo.TodoWeatherAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_TARGET_NAME = TodoWeatherApp;
+				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Debug;
+		};
+		8F4651AB2E05F3AF000D4F88 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lihle.todo.TodoWeatherAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_TARGET_NAME = TodoWeatherApp;
+				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8F46517C2E05F3A9000D4F88 /* Build configuration list for PBXProject "TodoWeatherApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F4651A12E05F3AF000D4F88 /* Debug */,
+				8F4651A22E05F3AF000D4F88 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8F4651A32E05F3AF000D4F88 /* Build configuration list for PBXNativeTarget "TodoWeatherApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F4651A42E05F3AF000D4F88 /* Debug */,
+				8F4651A52E05F3AF000D4F88 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8F4651A62E05F3AF000D4F88 /* Build configuration list for PBXNativeTarget "TodoWeatherAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F4651A72E05F3AF000D4F88 /* Debug */,
+				8F4651A82E05F3AF000D4F88 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8F4651A92E05F3AF000D4F88 /* Build configuration list for PBXNativeTarget "TodoWeatherAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F4651AA2E05F3AF000D4F88 /* Debug */,
+				8F4651AB2E05F3AF000D4F88 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8F4651792E05F3A9000D4F88 /* Project object */;
+}
