@@ -15,10 +15,11 @@ struct ContentView: View {
                 .tabItem { Label("Tasks", systemImage: "list.bullet") }
             WeatherView()  
                 .tabItem { Label("Weather", systemImage: "cloud.sun") }
+            MyDayView()
+                   .tabItem { Label("Day", systemImage: "text.rectangle.page")}
             ProfileView()
                 .tabItem { Label("Profile", systemImage: "person.bust")}
-//          MyDayView()
-//                .tabItem { Label("Day", systemImage: "text.rectangle.page")}
+ 
 //          CalenderView()
 //                .tabItem { Label("Calender", systemImage: "calendar")}
 //          HabitView()
