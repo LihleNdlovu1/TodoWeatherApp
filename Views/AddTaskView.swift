@@ -9,9 +9,40 @@ import SwiftUI
 import Foundation
 import SwiftData
 
+// MARK: - AddTaskViewModel (MVVM Pattern)
+
+/// AddTaskViewModel - Handles add task operations
+/// Single Responsibility: Task creation logic
+final class AddTaskViewModel: ObservableObject {
+    @Published var title: String = ""
+    @Published var detail: String = ""
+    @Published var showSaveSuccess: Bool = false
+    
+    var isFormValid: Bool { !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    
+    func save(context: ModelContext) {
+        guard isFormValid else { return }
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        let task = TaskModel(title: title, detail: detail)
+        context.insert(task)
+        showSaveSuccess = true
+    }
+
+    // Convenience method so views that manage their own local title/detail can still delegate persistence
+    func save(title: String, detail: String, context: ModelContext) {
+        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        let task = TaskModel(title: trimmed, detail: detail)
+        context.insert(task)
+        showSaveSuccess = true
+    }
+}
+
 struct AddTaskView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) private var context
+    @StateObject private var viewModel = AddTaskViewModel()
     
     @State private var title = ""
     @State private var detail = ""
@@ -284,9 +315,8 @@ struct AddTaskView: View {
         // Generate success particles
         generateSuccessParticles()
         
-        // Save task
-        let newTask = TaskModel(title: title, detail: detail)
-        context.insert(newTask)
+        // Save task via ViewModel (SRP)
+        viewModel.save(title: title, detail: detail, context: context)
         
         // Reset and dismiss
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {

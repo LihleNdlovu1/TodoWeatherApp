@@ -8,27 +8,146 @@
 
 import SwiftUI
 import Charts
+import Combine
+
+// MARK: - WeatherViewModel (MVVM Pattern with DI)
+
+/// WeatherViewModel - MVVM Pattern
+/// Single Responsibility: Presentation logic for weather data
+/// Uses Dependency Injection for testability and loose coupling
+final class WeatherViewModel: ObservableObject {
+    // MARK: - Published Properties (View State)
+    @Published private(set) var isLoading: Bool = false
+    @Published private(set) var conditionText: String = "Loading..."
+    @Published private(set) var currentTemperature: String = "--"
+    @Published private(set) var locationName: String = "Loading..."
+    @Published private(set) var sunrise: String = "--:--"
+    @Published private(set) var sunset: String = "--:--"
+    @Published private(set) var conditionIcon: String = ""
+    @Published private(set) var weather: WeatherResponse? = nil
+    @Published private(set) var temperatureC: Double = 0
+    @Published private(set) var windSpeed: Double = 0
+    
+    // MARK: - Dependencies (Injected via DIP)
+    private let weatherService: WeatherServiceProtocol
+    private let locationService: LocationServiceProtocol
+    private var cancellables = Set<AnyCancellable>()
+    
+    // MARK: - Dependency Injection
+    init(weatherService: WeatherServiceProtocol,
+         locationService: LocationServiceProtocol) {
+        self.weatherService = weatherService
+        self.locationService = locationService
+        bind()
+    }
+    
+    // MARK: - Private Methods
+    
+    /// Bind service data to view state (MVVM pattern)
+    private func bind() {
+        // Bind loading state
+        weatherService.loadingPublisher
+            .receive(on: DispatchQueue.main)
+            .assign(to: &$isLoading)
+        
+        // Bind weather data and transform for presentation
+        weatherService.weatherPublisher
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] weather in
+                self?.updateViewState(with: weather)
+            }
+            .store(in: &cancellables)
+    }
+    
+    /// Transform domain model to view state (Presentation Logic - SRP)
+    private func updateViewState(with weather: WeatherResponse?) {
+        guard let weather = weather else {
+            conditionText = "Loading..."
+            currentTemperature = "--"
+            locationName = "Loading..."
+            sunrise = "--:--"
+            sunset = "--:--"
+            conditionIcon = ""
+            self.weather = nil
+            temperatureC = 0
+            windSpeed = 0
+            return
+        }
+        
+        // Store raw weather data
+        self.weather = weather
+        temperatureC = weather.current.tempC
+        windSpeed = weather.current.windKph
+        
+        // Transform data for presentation
+        conditionText = weather.current.condition.text
+        currentTemperature = "\(Int(weather.current.tempC))°"
+        locationName = "\(weather.location.name), \(weather.location.country)"
+        conditionIcon = weather.current.condition.icon
+        
+        if let astro = weather.forecast.forecastday.first?.astro {
+            sunrise = astro.sunrise
+            sunset = astro.sunset
+        }
+    }
+    
+    // MARK: - Public Methods (View Actions)
+    
+    /// Load initial weather data
+    func load() {
+        locationService.requestLocation()
+        Task { await weatherService.fetchWeather(for: "Johannesburg") }
+    }
+    
+    /// Refresh weather data based on location availability
+    @MainActor
+    func refresh() async {
+        if locationService.isLocationEnabled,
+           let location = locationService.location {
+            await weatherService.fetchWeather(
+                latitude: location.coordinate.latitude,
+                longitude: location.coordinate.longitude
+            )
+        } else {
+            await weatherService.fetchWeather(for: "Johannesburg")
+        }
+    }
+}
 
 struct WeatherView: View {
-    @StateObject private var weatherService = WeatherService()
-    @StateObject private var locationManager = LocationManager()
+    @Environment(\.dependencies) private var dependencies
+    @StateObject private var vm: WeatherViewModel
     @State private var showDetails = false
     @State private var animateWeatherIcon = false
     @State private var animateBackground = false
+    
+    init(viewModel: WeatherViewModel? = nil) {
+        if let viewModel = viewModel {
+            _vm = StateObject(wrappedValue: viewModel)
+        } else {
+            // Create ViewModel with injected dependencies
+            let container = DependencyContainer.shared
+            let vm = WeatherViewModel(
+                weatherService: container.weatherService,
+                locationService: container.locationService
+            )
+            _vm = StateObject(wrappedValue: vm)
+        }
+    }
     
     var body: some View {
         GeometryReader { geometry in
             ZStack {
                 // Dynamic animated background
-                AnimatedBackgroundView(condition: weatherService.conditionText)
-                    .animation(.easeInOut(duration: 2), value: weatherService.conditionText)
+                AnimatedBackgroundView(condition: vm.conditionText)
+                    .animation(.easeInOut(duration: 2), value: vm.conditionText)
                 
                 // Floating particles effect
                 ParticleEffectView()
                 
                 ScrollView {
                     VStack(spacing: 24) {
-                        if weatherService.isLoading {
+                        if vm.isLoading {
                             ModernLoadingView()
                         } else {
                             MainWeatherCard()
@@ -71,13 +190,13 @@ struct WeatherView: View {
             }
         }
         .onAppear {
-            loadWeatherData()
+            vm.load()
             withAnimation(.easeInOut(duration: 1).repeatForever(autoreverses: true)) {
                 animateWeatherIcon = true
             }
         }
         .refreshable {
-            await refreshWeatherData()
+            await vm.refresh()
         }
     }
     
@@ -86,7 +205,7 @@ struct WeatherView: View {
     private func MainWeatherCard() -> some View {
         VStack(spacing: 20) {
             // Location with animated appearance
-            Text(weatherService.locationName)
+            Text(vm.locationName)
                 .font(.title2)
                 .fontWeight(.medium)
                 .foregroundStyle(.primary)
@@ -94,13 +213,13 @@ struct WeatherView: View {
                 .animation(.easeInOut(duration: 2).repeatForever(autoreverses: true), value: animateWeatherIcon)
             
             // Weather icon (animated)
-            WeatherIconView(condition: weatherService.conditionText)
+            WeatherIconView(condition: vm.conditionText)
                 .scaleEffect(animateWeatherIcon ? 1.1 : 1.0)
                 .rotationEffect(.degrees(animateWeatherIcon ? 5 : -5))
                 .animation(.easeInOut(duration: 3).repeatForever(autoreverses: true), value: animateWeatherIcon)
             
             // Temperature with gradient text
-            Text(weatherService.currentTemperature)
+            Text(vm.currentTemperature)
                 .font(.system(size: 72, weight: .ultraLight, design: .rounded))
                 .foregroundStyle(
                     LinearGradient(
@@ -111,7 +230,7 @@ struct WeatherView: View {
                 )
                 .shadow(color: .black.opacity(0.2), radius: 10, x: 0, y: 5)
             
-            Text(weatherService.conditionText)
+            Text(vm.conditionText)
                 .font(.title3)
                 .fontWeight(.medium)
                 .foregroundStyle(.secondary)
@@ -140,14 +259,14 @@ struct WeatherView: View {
             VStack(spacing: 12) {
                 SunTimeRow(
                     title: "Sunrise",
-                    time: weatherService.sunrise,
+                    time: vm.sunrise,
                     icon: "sunrise.fill",
                     color: .orange
                 )
                 
                 SunTimeRow(
                     title: "Sunset",
-                    time: weatherService.sunset,
+                    time: vm.sunset,
                     icon: "sunset.fill",
                     color: .red
                 )
@@ -294,6 +413,19 @@ struct WeatherView: View {
         .shadow(color: .black.opacity(0.1), radius: 20)
     }
     
+    // MARK: - Mock Data
+    private struct HourlyWeatherData: Identifiable {
+        let id = UUID()
+        let hour: Int
+        let temperature: Double
+    }
+    
+    private func generateMockHourlyData() -> [HourlyWeatherData] {
+        (0..<24).map { hour in
+            HourlyWeatherData(hour: hour, temperature: Double.random(in: 18...28))
+        }
+    }
+    
     // MARK: - Weather Icon View
     struct WeatherIconView: View {
         let condition: String
@@ -436,16 +568,15 @@ struct WeatherView: View {
         }
         .padding(40)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24))
-        .shadow(color: .black.opacity(0.1), radius: 20)
     }
     
     // MARK: - Helper Functions
     private func outfitSuggestion() -> String {
-        guard let tempValue = Double(weatherService.currentTemperature.replacingOccurrences(of: "°", with: "")) else {
+        guard let tempValue = Double(vm.currentTemperature.replacingOccurrences(of: "°", with: "")) else {
             return "Unable to determine outfit recommendation."
         }
         
-        let condition = weatherService.conditionText.lowercased()
+        let condition = vm.conditionText.lowercased()
         
         if condition.contains("rain") {
             return "🌧️ It's rainy today! Wear a waterproof jacket and bring an umbrella. Don't forget waterproof shoes."
@@ -461,56 +592,33 @@ struct WeatherView: View {
             return "☀️ Hot day ahead! Light, breathable clothing and sun protection recommended. Stay hydrated!"
         }
     }
-    
-    private func generateMockHourlyData() -> [HourlyWeatherData] {
-        (0..<24).map { hour in
-            HourlyWeatherData(
-                hour: hour,
-                temperature: Double.random(in: 18...28)
-            )
-        }
-    }
-    
-    private func loadWeatherData() {
-        locationManager.requestLocation()
-        
-        Task {
-            await weatherService.fetchWeather(for: "Johannesburg")
-            
-            if locationManager.isLocationEnabled && locationManager.location != nil {
-                try? await Task.sleep(nanoseconds: 1_000_000_000)
-                await weatherService.fetchWeatherWithLocation(locationManager)
-            }
-        }
-    }
-    
-    @MainActor
-    private func refreshWeatherData() async {
-        if locationManager.isLocationEnabled && locationManager.location != nil {
-            await weatherService.fetchWeatherWithLocation(locationManager)
-        } else {
-            await weatherService.fetchWeather(for: "Johannesburg")
-        }
-    }
 }
 
-// MARK: - Data Models
-struct HourlyWeatherData: Identifiable {
-    let id = UUID()
-    let hour: Int
-    let temperature: Double
-}
+ 
 
 // MARK: - Enhanced Widget
 struct EnhancedWeatherWidget: View {
-    @StateObject private var weatherService = WeatherService()
-    @StateObject private var locationManager = LocationManager()
+    @StateObject private var vm: WeatherViewModel
     @State private var animate = false
+    
+    init(viewModel: WeatherViewModel? = nil) {
+        if let viewModel = viewModel {
+            _vm = StateObject(wrappedValue: viewModel)
+        } else {
+            // Create ViewModel with injected dependencies
+            let container = DependencyContainer.shared
+            let vm = WeatherViewModel(
+                weatherService: container.weatherService,
+                locationService: container.locationService
+            )
+            _vm = StateObject(wrappedValue: vm)
+        }
+    }
     
     var body: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(weatherService.currentTemperature)
+                Text(vm.currentTemperature)
                     .font(.title2)
                     .fontWeight(.bold)
                     .foregroundStyle(
@@ -521,7 +629,7 @@ struct EnhancedWeatherWidget: View {
                         )
                     )
                 
-                Text(weatherService.locationName)
+                Text(vm.locationName)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -530,8 +638,8 @@ struct EnhancedWeatherWidget: View {
             Spacer()
             
             HStack(spacing: 12) {
-                CompactSunTime(time: weatherService.sunrise, icon: "sunrise.fill", color: .orange)
-                CompactSunTime(time: weatherService.sunset, icon: "sunset.fill", color: .red)
+                CompactSunTime(time: vm.sunrise, icon: "sunrise.fill", color: .orange)
+                CompactSunTime(time: vm.sunset, icon: "sunset.fill", color: .red)
             }
         }
         .padding(16)
@@ -567,14 +675,7 @@ struct EnhancedWeatherWidget: View {
     }
     
     private func loadWeatherData() {
-        locationManager.requestLocation()
-        Task {
-            await weatherService.fetchWeather(for: "Johannesburg")
-            if locationManager.isLocationEnabled && locationManager.location != nil {
-                try? await Task.sleep(nanoseconds: 1_000_000_000)
-                await weatherService.fetchWeatherWithLocation(locationManager)
-            }
-        }
+        vm.load()
     }
 }
 

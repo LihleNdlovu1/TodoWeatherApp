@@ -7,17 +7,26 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		8F4651B82E060E80000D4F88 /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B02E05F767000D4F88 /* TaskListView.swift */; };
+		1AC0FA7C1DF3D753259A1381 /* HistoryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40BD0E562314567D31590DB3 /* HistoryScreen.swift */; };
+		3120FCDAF9AA7FAAB2F691BA /* WeatherWithOutfitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1D10BD939CB78A7D4CDDC4F /* WeatherWithOutfitView.swift */; };
+		5446BFDA611948652B19AEF2 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231F816707BCB19B4CBA6BEA /* AnalyticsService.swift */; };
+		54D9180034FAD124CE3CF21F /* OutfitSuggestionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAB7678D148CD0DF9E447E9 /* OutfitSuggestionService.swift */; };
+		60A0D16AD8FE1124507139C5 /* NotificationScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FE5C47841D18A9949A13E1F /* NotificationScreen.swift */; };
+		68A2D48C140748A47B6B99E0 /* WelcomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFF0F9A2E300954E0DAD2F05 /* WelcomeScreen.swift */; };
 		8F4651B92E060EF1000D4F88 /* AddTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B12E05F8F2000D4F88 /* AddTaskView.swift */; };
 		8F4651BA2E060EF9000D4F88 /* TaskRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B22E0601BB000D4F88 /* TaskRow.swift */; };
 		8F4651BB2E060F05000D4F88 /* WeatherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B52E06056D000D4F88 /* WeatherView.swift */; };
 		8F4651BC2E060F10000D4F88 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B32E060261000D4F88 /* WeatherService.swift */; };
 		8F4651BD2E060F17000D4F88 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651B42E0604D2000D4F88 /* LocationManager.swift */; };
 		8F4651C02E061954000D4F88 /* TaskModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651BF2E0610A6000D4F88 /* TaskModel.swift */; };
-		8F4651C22E0628D8000D4F88 /* WeatherModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651C12E0628C5000D4F88 /* WeatherModel.swift */; };
+		8F4651C22E0628D8000D4F88 /* WeatherViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4651C12E0628C5000D4F88 /* WeatherViewModel.swift */; };
 		8F4652472E0A8EEC000D4F88 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4652462E0A8EE2000D4F88 /* Config.swift */; };
 		8F81EC032E4B278500C8C3A5 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F81EC022E4B277B00C8C3A5 /* ProfileView.swift */; };
 		8FC7EE402E4F4BE30035FBFB /* MyDayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC7EE3F2E4F4BCC0035FBFB /* MyDayView.swift */; };
+		8FE9DDC22E9E78F90062E106 /* TasksListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE9DDC12E9E78ED0062E106 /* TasksListView.swift */; };
+		A757782236A5CC7B4993C065 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35815359B7B98F07B0392FDE /* NotificationService.swift */; };
+		C1B1E6D54D06F9D789F304FD /* AnalyticsDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CA9C0605AD24EDEF870FB48 /* AnalyticsDashboardView.swift */; };
+		C5C17CF152951379EC6B1318 /* EnhancedAddTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E3161CA201E58D2916709B1 /* EnhancedAddTaskView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -38,35 +47,51 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1FE5C47841D18A9949A13E1F /* NotificationScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationScreen.swift; sourceTree = "<group>"; };
+		231F816707BCB19B4CBA6BEA /* AnalyticsService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
+		35815359B7B98F07B0392FDE /* NotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		3CA9C0605AD24EDEF870FB48 /* AnalyticsDashboardView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AnalyticsDashboardView.swift; sourceTree = "<group>"; };
+		40BD0E562314567D31590DB3 /* HistoryScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryScreen.swift; sourceTree = "<group>"; };
 		8F4651812E05F3A9000D4F88 /* TodoWeatherApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TodoWeatherApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F46518F2E05F3AF000D4F88 /* TodoWeatherAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TodoWeatherAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F4651992E05F3AF000D4F88 /* TodoWeatherAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TodoWeatherAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		8F4651B02E05F767000D4F88 /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
 		8F4651B12E05F8F2000D4F88 /* AddTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTaskView.swift; sourceTree = "<group>"; };
 		8F4651B22E0601BB000D4F88 /* TaskRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRow.swift; sourceTree = "<group>"; };
 		8F4651B32E060261000D4F88 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
 		8F4651B42E0604D2000D4F88 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		8F4651B52E06056D000D4F88 /* WeatherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherView.swift; sourceTree = "<group>"; };
 		8F4651BF2E0610A6000D4F88 /* TaskModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskModel.swift; sourceTree = "<group>"; };
-		8F4651C12E0628C5000D4F88 /* WeatherModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherModel.swift; sourceTree = "<group>"; };
+		8F4651C12E0628C5000D4F88 /* WeatherViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherViewModel.swift; sourceTree = "<group>"; };
 		8F4652462E0A8EE2000D4F88 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		8F81EC022E4B277B00C8C3A5 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		8FC7EE3F2E4F4BCC0035FBFB /* MyDayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayView.swift; sourceTree = "<group>"; };
+		8FE9DDC02E9E78CE0062E106 /* Untitled 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Untitled 2.swift"; sourceTree = "<group>"; };
+		8FE9DDC12E9E78ED0062E106 /* TasksListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasksListView.swift; sourceTree = "<group>"; };
+		9E3161CA201E58D2916709B1 /* EnhancedAddTaskView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EnhancedAddTaskView.swift; sourceTree = "<group>"; };
+		AFF0F9A2E300954E0DAD2F05 /* WelcomeScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WelcomeScreen.swift; sourceTree = "<group>"; };
+		DEAB7678D148CD0DF9E447E9 /* OutfitSuggestionService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OutfitSuggestionService.swift; sourceTree = "<group>"; };
+		E1D10BD939CB78A7D4CDDC4F /* WeatherWithOutfitView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WeatherWithOutfitView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		8F4651832E05F3A9000D4F88 /* TodoWeatherApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = TodoWeatherApp;
 			sourceTree = "<group>";
 		};
 		8F4651922E05F3AF000D4F88 /* TodoWeatherAppTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = TodoWeatherAppTests;
 			sourceTree = "<group>";
 		};
 		8F46519C2E05F3AF000D4F88 /* TodoWeatherAppUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = TodoWeatherAppUITests;
 			sourceTree = "<group>";
 		};
@@ -125,7 +150,7 @@
 		8F4651AC2E05F69F000D4F88 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				8F4651C12E0628C5000D4F88 /* WeatherModel.swift */,
+				8F4651C12E0628C5000D4F88 /* WeatherViewModel.swift */,
 				8F4651BF2E0610A6000D4F88 /* TaskModel.swift */,
 			);
 			path = Models;
@@ -134,12 +159,19 @@
 		8F4651AD2E05F6B5000D4F88 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				8FE9DDC12E9E78ED0062E106 /* TasksListView.swift */,
+				8FE9DDC02E9E78CE0062E106 /* Untitled 2.swift */,
 				8FC7EE3F2E4F4BCC0035FBFB /* MyDayView.swift */,
 				8F81EC022E4B277B00C8C3A5 /* ProfileView.swift */,
 				8F4651B52E06056D000D4F88 /* WeatherView.swift */,
 				8F4651B22E0601BB000D4F88 /* TaskRow.swift */,
 				8F4651B12E05F8F2000D4F88 /* AddTaskView.swift */,
-				8F4651B02E05F767000D4F88 /* TaskListView.swift */,
+				AFF0F9A2E300954E0DAD2F05 /* WelcomeScreen.swift */,
+				40BD0E562314567D31590DB3 /* HistoryScreen.swift */,
+				1FE5C47841D18A9949A13E1F /* NotificationScreen.swift */,
+				3CA9C0605AD24EDEF870FB48 /* AnalyticsDashboardView.swift */,
+				9E3161CA201E58D2916709B1 /* EnhancedAddTaskView.swift */,
+				E1D10BD939CB78A7D4CDDC4F /* WeatherWithOutfitView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -149,6 +181,9 @@
 			children = (
 				8F4651B42E0604D2000D4F88 /* LocationManager.swift */,
 				8F4651B32E060261000D4F88 /* WeatherService.swift */,
+				35815359B7B98F07B0392FDE /* NotificationService.swift */,
+				231F816707BCB19B4CBA6BEA /* AnalyticsService.swift */,
+				DEAB7678D148CD0DF9E447E9 /* OutfitSuggestionService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -179,8 +214,6 @@
 				8F4651832E05F3A9000D4F88 /* TodoWeatherApp */,
 			);
 			name = TodoWeatherApp;
-			packageProductDependencies = (
-			);
 			productName = TodoWeatherApp;
 			productReference = 8F4651812E05F3A9000D4F88 /* TodoWeatherApp.app */;
 			productType = "com.apple.product-type.application";
@@ -202,8 +235,6 @@
 				8F4651922E05F3AF000D4F88 /* TodoWeatherAppTests */,
 			);
 			name = TodoWeatherAppTests;
-			packageProductDependencies = (
-			);
 			productName = TodoWeatherAppTests;
 			productReference = 8F46518F2E05F3AF000D4F88 /* TodoWeatherAppTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -225,8 +256,6 @@
 				8F46519C2E05F3AF000D4F88 /* TodoWeatherAppUITests */,
 			);
 			name = TodoWeatherAppUITests;
-			packageProductDependencies = (
-			);
 			productName = TodoWeatherAppUITests;
 			productReference = 8F4651992E05F3AF000D4F88 /* TodoWeatherAppUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
@@ -308,13 +337,22 @@
 				8F4651C02E061954000D4F88 /* TaskModel.swift in Sources */,
 				8F81EC032E4B278500C8C3A5 /* ProfileView.swift in Sources */,
 				8F4652472E0A8EEC000D4F88 /* Config.swift in Sources */,
-				8F4651C22E0628D8000D4F88 /* WeatherModel.swift in Sources */,
+				8F4651C22E0628D8000D4F88 /* WeatherViewModel.swift in Sources */,
 				8F4651BB2E060F05000D4F88 /* WeatherView.swift in Sources */,
+				8FE9DDC22E9E78F90062E106 /* TasksListView.swift in Sources */,
 				8F4651BD2E060F17000D4F88 /* LocationManager.swift in Sources */,
-				8F4651B82E060E80000D4F88 /* TaskListView.swift in Sources */,
 				8FC7EE402E4F4BE30035FBFB /* MyDayView.swift in Sources */,
 				8F4651B92E060EF1000D4F88 /* AddTaskView.swift in Sources */,
 				8F4651BC2E060F10000D4F88 /* WeatherService.swift in Sources */,
+				68A2D48C140748A47B6B99E0 /* WelcomeScreen.swift in Sources */,
+				1AC0FA7C1DF3D753259A1381 /* HistoryScreen.swift in Sources */,
+				60A0D16AD8FE1124507139C5 /* NotificationScreen.swift in Sources */,
+				C1B1E6D54D06F9D789F304FD /* AnalyticsDashboardView.swift in Sources */,
+				C5C17CF152951379EC6B1318 /* EnhancedAddTaskView.swift in Sources */,
+				3120FCDAF9AA7FAAB2F691BA /* WeatherWithOutfitView.swift in Sources */,
+				A757782236A5CC7B4993C065 /* NotificationService.swift in Sources */,
+				5446BFDA611948652B19AEF2 /* AnalyticsService.swift in Sources */,
+				54D9180034FAD124CE3CF21F /* OutfitSuggestionService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

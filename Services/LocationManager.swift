@@ -3,14 +3,35 @@
 //  Todo
 //
 //  Created by Lubelihle Ndlovu on 2025/06/22.
+//  Refactored to follow SOLID principles (SRP, DIP)
+//
 
 import Foundation
 import CoreLocation
+import Combine
 
-class LocationManager: NSObject, ObservableObject {
-    @Published var location: CLLocation?
-    @Published var isLocationEnabled = false
-    @Published var locationError: String?
+// MARK: - Protocol Definition
+
+/// Protocol defining location service contract
+protocol LocationServiceProtocol {
+    var location: CLLocation? { get }
+    var isLocationEnabled: Bool { get }
+    var locationError: String? { get }
+    var locationPublisher: Published<CLLocation?>.Publisher { get }
+    var isLocationEnabledPublisher: Published<Bool>.Publisher { get }
+    
+    func requestLocation()
+}
+
+/// Concrete implementation of LocationServiceProtocol
+/// Single Responsibility: Managing device location
+final class LocationManager: NSObject, ObservableObject, LocationServiceProtocol {
+    @Published private(set) var location: CLLocation?
+    @Published private(set) var isLocationEnabled = false
+    @Published private(set) var locationError: String?
+    
+    var locationPublisher: Published<CLLocation?>.Publisher { $location }
+    var isLocationEnabledPublisher: Published<Bool>.Publisher { $isLocationEnabled }
     
     private let locationManager = CLLocationManager()
     
@@ -53,13 +74,6 @@ class LocationManager: NSObject, ObservableObject {
         locationManager.requestLocation()
     }
     
-    func getCurrentLocationString() -> String {
-        guard let location = location else {
-            return "Johannesburg" // Default fallback
-        }
-        
-        return "\(location.coordinate.latitude),\(location.coordinate.longitude)"
-    }
 }
 
 

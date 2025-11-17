@@ -22,10 +22,12 @@ struct Location: Codable {
 struct Current: Codable {
     let tempC: Double
     let condition: Condition
+    let windKph: Double
 
     enum CodingKeys: String, CodingKey {
         case tempC = "temp_c"
         case condition
+        case windKph = "wind_kph"
     }
 }
 
